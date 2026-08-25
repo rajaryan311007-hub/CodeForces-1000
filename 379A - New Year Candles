@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    int a, b;
+    cin >> a >> b;
+ 
+    int hours = 0;
+    int leftover = 0;
+ 
+    while (a > 0) {
+        // Burn all available new candles
+        hours += a;
+        leftover += a;
+ 
+        // Make new candles from leftover candles
+        a = leftover / b;
+ 
+        // Remaining burnt candles
+        leftover = leftover % b;
+    }
+ 
+    cout << hours << endl;
+ 
+    return 0;
+}
